@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Museum of Us 🏛️💖</title>
+
+  <!-- Google Fonts & Canvas Confetti -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;600;700&family=Sacramento&family=VT323&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-color: #fbebee;
+      --card-bg: #fffdf9;
+      --border-color: #2b2b2b;
+      --accent-yellow: #fde047;
+      --accent-pink: #ff758c;
+      --accent-purple: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--border-color);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 450px;
+      position: relative;
+    }
+
+    /* CARD CONTAINER */
+    .museum-card {
+      background: var(--card-bg);
+      border: 3px solid var(--border-color);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 6px 6px 0px var(--border-color);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .museum-card.active {
+      display: flex;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* TOP BADGE / TABS */
+    .exhibit-badge {
+      background: var(--accent-yellow);
+      border: 2px solid var(--border-color);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-family: 'VT323', monospace;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      box-shadow: 2px 2px 0px var(--border-color);
+    }
+
+    h1, h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--border-color);
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #4b5563;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      background: var(--accent-pink);
+      color: white;
+      border: 2px solid var(--border-color);
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--border-color);
+      transition: all 0.15s ease;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--border-color);
+    }
+
+    .btn-yellow {
+      background: var(--accent-yellow);
+      color: var(--border-color);
+    }
+
+    /* EXHIBIT GRID (Card 2) */
+    .exhibit-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      margin: 15px 0;
+    }
+
+    .exhibit-item {
+      border: 2px dashed var(--border-color);
+      border-radius: 16px;
+      padding: 15px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .exhibit-item.unlocked {
+      border-style: solid;
+      background: #fef08a;
+    }
+
+    /* DIAGNOSTIC TERMINAL */
+    .terminal {
+      background: #1e293b;
+      color: #38bdf8;
+      font-family: 'VT323', monospace;
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      width: 100%;
+      text-align: left;
+      font-size: 1.1rem;
+      margin: 15px 0;
+    }
+
+    .terminal-line {
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .status-pass { color: #4ade80; }
+    .status-fail { color: #f87171; }
+
+    /* MEME SLIDER */
+    .meme-slider {
+      width: 100%;
+      position: relative;
+      margin: 15px 0;
+    }
+
+    .meme-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+    }
+
+    /* LETTER STYLING */
+    .handwritten-letter {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: left;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #334155;
+      max-height: 250px;
+      overflow-y: auto;
+      margin-bottom: 15px;
+    }
+
+    /* CHECKLIST CONTRACT */
+    .checklist {
+      text-align: left;
+      width: 100%;
+      margin: 15px 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-pink);
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #f1f5f9;
+      border: 2px solid var(--border-color);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- SCREEN 1: UNOPENED MESSAGE -->
+    <div class="museum-card active" id="card-1">
+      <div class="exhibit-badge">FOR THE SQUAD • NOW</div>
+      <div style="font-size: 4rem; margin: 10px 0;">💌</div>
+      <h2>1 Unopened Message</h2>
+      <p>Actually... it's more than a message. It's a tiny place on the internet built just for us.</p>
+      <button class="btn btn-yellow" onclick="goToCard(2)">OPEN IT ➔</button>
+    </div>
+
+    <!-- SCREEN 2: WELCOME TO MUSEUM OF US -->
+    <div class="museum-card" id="card-2">
+      <div class="exhibit-badge">WELCOME</div>
+      <h2>The Museum of Us 🏛️</h2>
+      <p style="font-size: 0.85rem; color: #e11d48; font-weight: 600;">Rule #1: Please don't touch anything... obviously, touch everything!</p>
+      
+      <div class="exhibit-grid">
+        <div class="exhibit-item" id="ex-1" onclick="openExhibit(1)">
+          <strong>EXHIBIT 001</strong>
+          <div style="font-size: 0.85rem; color: #666; margin-top: 4px;">Clean Dust to Reveal ✨</div>
+        </div>
+        <div class="exhibit-item" id="ex-2" onclick="openExhibit(2)">
+          <strong>EXHIBIT 002</strong>
+          <div style="font-size: 0.85rem; color: #666; margin-top: 4px;">Unlock Latch 🔓</div>
+        </div>
+        <div class="exhibit-item" id="ex-3" onclick="openExhibit(3)">
+          <strong>EXHIBIT 003</strong>
+          <div style="font-size: 0.85rem; color: #666; margin-top: 4px;">Pull Curtain 🎪</div>
+        </div>
+      </div>
+
+      <button class="btn" id="tour-btn" style="opacity: 0.5; pointer-events: none;" onclick="goToCard(6)">CONTINUE TOUR ➔</button>
+    </div>
+
+    <!-- EXHIBIT 1 DISPLAY -->
+    <div class="museum-card" id="card-ex-1">
+      <div class="back-btn" onclick="goToCard(2)">←</div>
+      <div class="exhibit-badge">EXHIBIT 001</div>
+      <h2>The Beginning</h2>
+      <div style="background: #e2e8f0; border-radius: 12px; padding: 25px; margin: 15px 0; border: 2px solid var(--border-color);">
+        <p style="margin: 0; color: #334155;">The completely random moment 5 people somehow became the most chaotic best friends.</p>
+      </div>
+      <p style="font-size: 0.8rem; font-style: italic;">Nobody knew this would become such a long-term subscription.</p>
+      <button class="btn btn-yellow" onclick="goToCard(2)">DONE ➔</button>
+    </div>
+
+    <!-- EXHIBIT 2 DISPLAY -->
+    <div class="museum-card" id="card-ex-2">
+      <div class="back-btn" onclick="goToCard(2)">←</div>
+      <div class="exhibit-badge">EXHIBIT 002</div>
+      <h2>Unfiltered Chaos</h2>
+      <p>Proof that 5 distinct personalities matching each other's crazy energy is a scientific masterpiece.</p>
+      <div style="background: #fef3c7; padding: 15px; border-radius: 12px; border: 2px solid var(--border-color); font-weight: 600;">
+        Sweata • Sudipa • Samir • Aritra • Abhishek
+      </div>
+      <button class="btn btn-yellow" onclick="goToCard(2)" style="margin-top: 15px;">DONE ➔</button>
+    </div>
+
+    <!-- EXHIBIT 3 DISPLAY -->
+    <div class="museum-card" id="card-ex-3">
+      <div class="back-btn" onclick="goToCard(2)">←</div>
+      <div class="exhibit-badge">EXHIBIT 003</div>
+      <h2>Meme Compatibility</h2>
+      <p>Proof that true friendship is finding people whose humor is just as broken as yours.</p>
+      <div style="font-size: 3.5rem; margin: 10px 0;">🤝🔥</div>
+      <button class="btn btn-yellow" onclick="goToCard(2)">DONE ➔</button>
+    </div>
+
+    <!-- SCREEN 6: DO NOT PRESS / DIAGNOSTIC -->
+    <div class="museum-card" id="card-6">
+      <div class="exhibit-badge">WARNING 🚨</div>
+      <h2>DO NOT PRESS!</h2>
+      <p>System diagnostic button ahead.</p>
+      <button class="btn" style="background: #ef4444;" onclick="runDiagnostic()">RUN DIAGNOSTIC ⚡</button>
+
+      <div class="terminal" id="diag-terminal" style="display: none;">
+        <div class="terminal-line"><span>Checking Loyalty...</span><span class="status-pass">SUSPICIOUS ✓</span></div>
+        <div class="terminal-line"><span>Emotional Damage...</span><span class="status-pass">MUTUAL ✓</span></div>
+        <div class="terminal-line"><span>Stupid Conversations...</span><span class="status-fail">COUNT FAILED ⚠️</span></div>
+        <div class="terminal-line"><span>Meme Sharing...</span><span class="status-pass">UNLIMITED ✓</span></div>
+        <div style="margin-top: 10px; color: #fde047; font-weight: bold; text-align: center;">RESULT: YOU KNOW WAY TOO MUCH.</div>
+      </div>
+
+      <button class="btn btn-yellow" id="diag-next" style="display: none; margin-top: 15px;" onclick="goToCard(7)">CONTINUE ➔</button>
+    </div>
+
+    <!-- SCREEN 7: CLEAN UP FRIENDSHIP HISTORY -->
+    <div class="museum-card" id="card-7">
+      <div class="exhibit-badge">MEMORIES 📸</div>
+      <h2>Friendship History</h2>
+      <p>Let's review our core moments (no takebacks!):</p>
+      
+      <div class="meme-slider">
+        <img class="meme-img" id="slider-img" src="frnd1.jpeg" alt="Squad Memory">
+        <div style="margin-top: 8px; font-weight: bold; font-size: 0.9rem;" id="slider-caption">Moment 1 of 4</div>
+      </div>
+
+      <div style="display: flex; gap: 10px; width: 100%;">
+        <button class="btn" style="background: #e2e8f0; color: #333;" onclick="prevMeme()">← Prev</button>
+        <button class="btn" onclick="nextMeme()">Next ➔</button>
+      </div>
+      <button class="btn btn-yellow" style="margin-top: 10px;" onclick="goToCard(8)">READ LETTER 💌</button>
+    </div>
+
+    <!-- SCREEN 8: HEARTFELT LETTER -->
+    <div class="museum-card" id="card-8">
+      <div class="exhibit-badge">FROM THE HEART</div>
+      <h2>To My Squad 💕</h2>
+      
+      <div class="handwritten-letter">
+        <p>Life has a strange way of introducing us to hundreds of people. Some stay for a conversation, some stay for a chapter, and somehow, a very small number become part of the story itself.</p>
+        <p style="margin-top: 10px;">You're those people for me.</p>
+        <p style="margin-top: 10px;">Thank you for being exactly the kind of weird that matches mine. I don't know what life will look like years from now, but I'm really glad we're sharing this version together!</p>
+        <p style="margin-top: 10px; font-weight: bold; color: var(--accent-pink);">Happy Friendship Day! ✨</p>
+      </div>
+
+      <button class="btn btn-yellow" onclick="goToCard(9)">SIGN RENEWAL AGREEMENT ➔</button>
+    </div>
+
+    <!-- SCREEN 9: FRIENDSHIP RENEWAL AGREEMENT -->
+    <div class="museum-card" id="card-9">
+      <div class="exhibit-badge">CONTRACT 📜</div>
+      <h2>Friendship Renewal</h2>
+      <p style="font-size: 0.8rem;">By continuing, Sweata, Sudipa, Samir, Aritra, and Abhishek agree to:</p>
+
+      <div class="checklist">
+        <div class="check-item"><input type="checkbox" checked disabled> Continue sending unnecessary memes.</div>
+        <div class="check-item"><input type="checkbox" checked disabled> Provide emotional support when required.</div>
+        <div class="check-item"><input type="checkbox" checked disabled> Pretend to listen to repeated stories.</div>
+        <div class="check-item"><input type="checkbox" checked disabled> Participate in questionable plans.</div>
+        <div class="check-item"><input type="checkbox" checked disabled> Maintain confidentiality regarding embarrassing info.</div>
+      </div>
+
+      <p style="font-size: 0.75rem; color: #888;">Term: Lifetime • Cancellation policy: None</p>
+
+      <button class="btn" style="background: #22c55e;" onclick="acceptContract()">I ACCEPT 🎉</button>
+    </div>
+
+    <!-- SCREEN 10: END / REPLAY -->
+    <div class="museum-card" id="card-10">
+      <div class="exhibit-badge">FRIENDSHIP RENEWED!</div>
+      <div style="font-size: 4rem; margin: 10px 0;">👑✨</div>
+      <h2>THAT'S IT!</h2>
+      <p>Your subscription to this squad has been successfully renewed forever.</p>
+      <button class="btn btn-yellow" onclick="replayAll()">REPLAY MUSEUM 🔄</button>
+    </div>
+
+  </div>
+
+  <script>
+    let unlockedExhibits = new Set();
+    const totalMemes = 4;
+    let currentMeme = 1;
+    const memeImages = ['../frnd1.jpeg', '../frnd2.jpeg', '../frnd3.jpeg', '../frnd4.jpeg']
+
+    function goToCard(cardNumber) {
+      document.querySelectorAll('.museum-card').forEach(card => {
+        card.classList.remove('active');
+      });
+      const target = document.getElementById(`card-${cardNumber}`);
+      if (target) target.classList.add('active');
+    }
+
+    function openExhibit(num) {
+      unlockedExhibits.add(num);
+      document.getElementById(`ex-${num}`).classList.add('unlocked');
+      
+      if (unlockedExhibits.size === 3) {
+        const btn = document.getElementById('tour-btn');
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
+      }
+
+      goToCard(`ex-${num}`);
+    }
+
+    function runDiagnostic() {
+      document.getElementById('diag-terminal').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('diag-next').style.display = 'block';
+      }, 600);
+    }
+
+    function nextMeme() {
+      currentMeme = (currentMeme % totalMemes) + 1;
+      updateMeme();
+    }
+
+    function prevMeme() {
+      currentMeme = currentMeme === 1 ? totalMemes : currentMeme - 1;
+      updateMeme();
+    }
+
+    function updateMeme() {
+      document.getElementById('slider-img').src = memeImages[currentMeme - 1];
+      document.getElementById('slider-caption').innerText = `Moment ${currentMeme} of ${totalMemes}`;
+    }
+
+    function triggerConfetti() {
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }
+
+    function acceptContract() {
+      triggerConfetti();
+      setTimeout(() => {
+        goToCard(10);
+      }, 400);
+    }
+
+    function replayAll() {
+      triggerConfetti();
+      unlockedExhibits.clear();
+      document.querySelectorAll('.exhibit-item').forEach(el => el.classList.remove('unlocked'));
+      const btn = document.getElementById('tour-btn');
+      btn.style.opacity = '0.5';
+      btn.style.pointerEvents = 'none';
+      document.getElementById('diag-terminal').style.display = 'none';
+      document.getElementById('diag-next').style.display = 'none';
+      goToCard(1);
+    }
+  </script>
+</body>
+</html>
