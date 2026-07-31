@@ -188,14 +188,14 @@
     .handwritten-letter {
       background: #fffbeb;
       border: 2px solid #fde68a;
-      padding: 20px;
+      padding: 18px;
       border-radius: 12px;
       text-align: left;
       font-family: 'Poppins', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.6;
       color: #334155;
-      max-height: 250px;
+      max-height: 280px;
       overflow-y: auto;
       margin-bottom: 15px;
     }
@@ -335,7 +335,7 @@
       <p>Let's review our core moments (no takebacks!):</p>
       
       <div class="meme-slider">
-        <img class="meme-img" id="slider-img" src="frnd1.jpeg" alt="Squad Memory">
+        <img class="meme-img" id="slider-img" src="../frnd1.jpeg" alt="Squad Memory">
         <div style="margin-top: 8px; font-weight: bold; font-size: 0.9rem;" id="slider-caption">Moment 1 of 4</div>
       </div>
 
@@ -348,14 +348,23 @@
 
     <!-- SCREEN 8: HEARTFELT LETTER -->
     <div class="museum-card" id="card-8">
-      <div class="exhibit-badge">FROM THE HEART</div>
-      <h2>To My Squad 💕</h2>
+      <div class="exhibit-badge">FROM ME TO YOU</div>
+      <h2>A Quick Note 📝</h2>
       
       <div class="handwritten-letter">
-        <p>Life has a strange way of introducing us to hundreds of people. Some stay for a conversation, some stay for a chapter, and somehow, a very small number become part of the story itself.</p>
-        <p style="margin-top: 10px;">You're those people for me.</p>
-        <p style="margin-top: 10px;">Thank you for being exactly the kind of weird that matches mine. I don't know what life will look like years from now, but I'm really glad we're sharing this version together!</p>
-        <p style="margin-top: 10px; font-weight: bold; color: var(--accent-pink);">Happy Friendship Day! ✨</p>
+        <p>I was just thinking about how wild it is that we all ended up in the same group. Honestly, I couldn't have asked for a better squad.</p>
+        
+        <p style="margin-top: 10px;"><strong>Sweata</strong> — You were the very first one I met! I loved talking to you right from the start. You're super funny and calm... well, except when you completely shut down and disappear offline for a bit! Also, shoutout to you for being the only taken one in this group 💍</p>
+
+        <p style="margin-top: 10px;"><strong>Sudipa</strong> — My ultimate chaotic match! Living for all our loudness, traveling, and making random trouble everywhere we go. You brought 100% full-energy fun into my life!</p>
+
+        <p style="margin-top: 10px;"><strong>Samir</strong> — Honestly, I never talked to you guys before, but suddenly we just clicked! You're so genuine, super supportive, and have such a great vibe. (Also, secret confession: I genuinely want to steal your clothes, your style is top tier 👕).</p>
+
+        <p style="margin-top: 10px;"><strong>Aritra</strong> — The cool guy! Always messing around and playing with us. Honestly, my favorite part of our dynamic is how much I love to hate you in the most affectionate way possible 😂</p>
+
+        <p style="margin-top: 10px;"><strong>Abhishek</strong> — Even though I don't know every single detail about you yet, I know one very important thing: you and Samir are practically engaged at this point. I'm honestly ready to fund the wedding 💒</p>
+
+        <p style="margin-top: 12px; font-weight: bold; color: var(--accent-pink);">Genuinely so glad I have you guys. Happy Friendship Day! ✨</p>
       </div>
 
       <button class="btn btn-yellow" onclick="goToCard(9)">SIGN RENEWAL AGREEMENT ➔</button>
@@ -395,7 +404,7 @@
     let unlockedExhibits = new Set();
     const totalMemes = 4;
     let currentMeme = 1;
-    const memeImages = ['../frnd1.jpeg', '../frnd2.jpeg', '../frnd3.jpeg', '../frnd4.jpeg']
+    const memeImages = ['../frnd1.jpeg', '../frnd2.jpeg', '../frnd3.jpeg', '../frnd4.jpeg'];
 
     function goToCard(cardNumber) {
       document.querySelectorAll('.museum-card').forEach(card => {
