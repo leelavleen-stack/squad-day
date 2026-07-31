@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Friendship Day to the Squad! 💖</title>
+
+  <!-- Google Fonts & Canvas Confetti -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;600&family=Playfair+Display:ital,wght@1,600&family=Sacramento&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-color: #fdf2f4;
+      --card-bg: #ffffff;
+      --primary-pink: #ff758c;
+      --accent-purple: #9b51e0;
+      --text-dark: #333333;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-dark);
+      padding: 20px 10px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      position: relative;
+    }
+
+    /* SLIDE CONTROL */
+    .slide {
+      display: none;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 30px 25px;
+      box-shadow: 0 8px 25px rgba(255, 117, 140, 0.18);
+      border: 2px solid #ffe3e8;
+      text-align: center;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Slide Gradient */
+    .hero-card {
+      background: linear-gradient(135deg, #ff7e5f, #feb47b);
+      color: white;
+      padding: 40px 20px;
+    }
+    .hero-card h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 3.5rem;
+      margin-bottom: 5px;
+    }
+
+    /* CUTE CHARACTER CLICKABLE BUTTON */
+    .character-trigger {
+      margin: 20px auto 0;
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid #ff758c;
+      border-radius: 25px;
+      padding: 15px 25px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+      animation: float 2.5s ease-in-out infinite;
+      position: relative;
+    }
+
+    .character-trigger:hover {
+      transform: scale(1.08) rotate(-2deg);
+      background: #ffffff;
+      box-shadow: 0 12px 25px rgba(255, 117, 140, 0.3);
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .character-avatar {
+      font-size: 3.8rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    }
+
+    .character-label {
+      color: var(--primary-pink);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* Cute Sticker Badge */
+    .sticker-tag {
+      position: absolute;
+      top: -12px;
+      right: -10px;
+      background: #ff4757;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+      transform: rotate(12deg);
+    }
+
+    /* Navigation Buttons */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: var(--primary-pink);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(255, 117, 140, 0.3);
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.prev {
+      background: #e0e0e0;
+      color: #555;
+      box-shadow: none;
+    }
+
+    /* Dictionary Slide */
+    .dict-word {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--primary-pink);
+    }
+    .dict-pronounce {
+      font-style: italic;
+      color: #888;
+      margin-bottom: 15px;
+    }
+    .dict-def {
+      font-size: 1rem;
+      color: #555;
+      text-align: left;
+      background: #fff8f9;
+      padding: 18px;
+      border-left: 4px solid var(--primary-pink);
+      border-radius: 8px;
+    }
+
+    /* Certificate Slide */
+    .certificate {
+      border: 6px double #ffd1d9;
+      background: #fffdfd;
+    }
+    .cert-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--accent-purple);
+    }
+    .cert-names {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--primary-pink);
+      margin: 15px 0;
+      border-bottom: 2px dashed #ffb6c1;
+      display: inline-block;
+      padding: 5px 20px;
+    }
+
+    /* Squad Roles Grid */
+    .squad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+    .member-card {
+      background: #fdf8ff;
+      border-radius: 15px;
+      padding: 12px;
+      border: 1px solid #f0d5f5;
+    }
+    .member-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-purple);
+      margin-bottom: 8px;
+    }
+    .member-name {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      color: var(--primary-pink);
+      font-size: 1rem;
+    }
+    .member-role {
+      font-size: 0.75rem;
+      color: #666;
+      background: #f5eefb;
+      padding: 4px 8px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Google Gallery */
+    .google-search-bar {
+      background: #f1f3f4;
+      border-radius: 24px;
+      padding: 10px 20px;
+      text-align: left;
+      font-size: 0.9rem;
+      color: #5f6368;
+      margin-bottom: 12px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .photo-grid img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Slide Counter */
+    .slide-counter {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- SLIDE 1: HERO / NOTIFICATION WITH CUTE CHARACTER BUTTON -->
+    <div class="slide hero-card active" id="slide-1">
+      <h1>Notification for the Group! 📩</h1>
+      <p>To the best 5-person squad ever!</p>
+      
+      <!-- Interactive Cute Character Trigger -->
+      <div class="character-trigger" onclick="handleCharacterClick()">
+        <div class="sticker-tag">CLICK ME! 💖</div>
+        <div class="character-avatar">🧸✨</div>
+        <div class="character-label">Tap to Open Slide ➔</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: DICTIONARY DEFINITION -->
+    <div class="slide" id="slide-2">
+      <div class="dict-word">the squad</div>
+      <div class="dict-pronounce">[the skwaad] • noun</div>
+      <div class="dict-def">
+        A group of 5 unstoppable people who make every hangout chaotic, hilarious, and unforgettable. Always matching each other's crazy energy.
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn prev" onclick="prevSlide()">← Back</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ➔</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: AWARD CERTIFICATE -->
+    <div class="slide certificate" id="slide-3">
+      <div class="cert-title">🏆 Best Squad of the Year Award 🏆</div>
+      <p style="margin-top: 10px; font-size: 0.85rem; color: #777;">THIS AWARD IS PRESENTED TO</p>
+      <div class="cert-names">Sweata • Sudipa • Samir • Aritra • Abhishek</div>
+      <p style="font-size: 0.9rem; color: #555; line-height: 1.5; margin-top: 10px;">
+        For surviving all the group chat chaos, fun plans, uncontrollable laughter, and staying true through it all!
+      </p>
+      <div class="nav-buttons">
+        <button class="nav-btn prev" onclick="prevSlide()">← Back</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ➔</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: SQUAD ROLES -->
+    <div class="slide" id="slide-4" style="background: #fcf5ff;">
+      <h2 style="font-family: 'Fredoka', sans-serif; color: var(--accent-purple);">OUR SQUAD ROLES 💕</h2>
+      <div class="squad-grid">
+        
+        <!-- Member 1 -->
+        <div class="member-card">
+          <img class="member-avatar" src="sweata.jpeg" alt="Sweata">
+          <div class="member-name">Sweata</div>
+          <div class="member-role">🤏 Pocket-Sized Street Boss</div>
+        </div>
+
+        <!-- Member 2 -->
+        <div class="member-card">
+          <img class="member-avatar" src="sudipa.jpeg" alt="Sudipa">
+          <div class="member-name">Sudipa</div>
+          <div class="member-role">🧪 The Mad Food Scientist</div>
+        </div>
+
+        <!-- Member 3 -->
+        <div class="member-card">
+          <img class="member-avatar" src="samir.jpeg" alt="Samir">
+          <div class="member-name">Samir</div>
+          <div class="member-role">🕶️ Fit Check & Beats</div>
+        </div>
+
+        <!-- Member 4 -->
+        <div class="member-card">
+          <img class="member-avatar" src="aritra.jpeg" alt="Aritra">
+          <div class="member-name">Aritra</div>
+          <div class="member-role">🌊 Chill but Unpredictable</div>
+        </div>
+
+        <!-- Member 5 -->
+        <div class="member-card">
+          <img class="member-avatar" src="abhishek.jpeg" alt="Abhishek">
+          <div class="member-name">Abhishek</div>
+          <div class="member-role">🏔️ The Mountain Ambassador</div>
+        </div>
+
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn prev" onclick="prevSlide()">← Back</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ➔</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: GOOGLE SEARCH GALLERY -->
+    <div class="slide" id="slide-5">
+      <div class="google-search-bar">
+        🔍 <span>The Iconic 5 Moments ❤️</span>
+      </div>
+      <div class="photo-grid">
+        <img src="frnd1.jpeg" alt="Group 1">
+        <img src="frnd2.jpeg" alt="Group 2">
+        <img src="frnd3.jpeg" alt="Group 3">
+        <img src="frnd4.jpeg" alt="Group 4">
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn prev" onclick="prevSlide()">← Back</button>
+        <button class="nav-btn" onclick="triggerConfetti()">Replay 🎉</button>
+      </div>
+    </div>
+
+    <!-- SLIDE COUNTER -->
+    <div class="slide-counter" id="counter">Slide 1 of 5</div>
+
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) {
+          slide.classList.add('active');
+        }
+      });
+      counter.innerText = `Slide ${index + 1} of ${slides.length}`;
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    }
+
+    function triggerConfetti() {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+
+    /* Handles Character Click Event */
+    function handleCharacterClick() {
+      triggerConfetti();
+      setTimeout(() => {
+        nextSlide();
+      }, 350); // Gives a small delay so confetti pops first!
+    }
+  </script>
+</body>
+</html>
